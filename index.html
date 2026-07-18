@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Flat OS — The operating system for furnished real estate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            900: '#090D16',
+                            800: '#121824',
+                            700: '#1A2332',
+                        },
+                        accent: {
+                            blue: '#3B82F6',
+                            purple: '#6366F1',
+                            cyan: '#06B6D4',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px rgba(59, 130, 246, 0.5)' },
+                            '100%': { boxShadow: '0 0 20px rgba(59, 130, 246, 0.8), 0 0 40px rgba(99, 102, 241, 0.4)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #090D16;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .glass {
+            background: rgba(18, 24, 36, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-card {
+            background: linear-gradient(135deg, rgba(18, 24, 36, 0.9) 0%, rgba(26, 35, 50, 0.8) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #3B82F6 0%, #6366F1 50%, #06B6D4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-border {
+            position: relative;
+            background: linear-gradient(135deg, #121824 0%, #1A2332 100%);
+            border-radius: 16px;
+        }
+        
+        .gradient-border::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: 16px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.5), rgba(99, 102, 241, 0.3));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+        
+        .grid-bg {
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .isometric-room {
+            transform: rotateX(60deg) rotateZ(-45deg);
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+        
+        .isometric-room:hover {
+            transform: rotateX(50deg) rotateZ(-35deg) scale(1.05);
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3), inset 0 0 20px rgba(59, 130, 246, 0.1);
+        }
+        
+        .section-fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .section-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .comparison-row:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+        
+        .package-card {
+            transition: all 0.3s ease;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+        }
+        
+        .package-card.featured {
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                        <i data-lucide="box" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight">AI Flat OS</span>
+                        <span class="hidden sm:inline text-xs text-gray-400 ml-2">Операционная система комплектации квартир</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#problem" class="text-sm text-gray-300 hover:text-white transition">Проблема</a>
+                    <a href="#solution" class="text-sm text-gray-300 hover:text-white transition">Решение</a>
+                    <a href="#product" class="text-sm text-gray-300 hover:text-white transition">Продукт</a>
+                    <a href="#business" class="text-sm text-gray-300 hover:text-white transition">Бизнес-модель</a>
+                    <button onclick="scrollToSection('contact')" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-medium transition">
+                        Связаться
+                    </button>
+                </div>
+                <button class="md:hidden p-2" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-white/5 p-4">
+            <div class="flex flex-col gap-4">
+                <a href="#problem" class="text-sm text-gray-300">Проблема</a>
+                <a href="#solution" class="text-sm text-gray-300">Решение</a>
+                <a href="#product" class="text-sm text-gray-300">Продукт</a>
+                <a href="#contact" class="text-sm text-blue-400">Связаться</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-16 overflow-hidden grid-bg">
+        <div class="absolute inset-0 bg-gradient-to-b from-blue-900/20 via-transparent to-transparent pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 section-fade">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                        AI FLAT OS : THE NEW ERA OF PROPTECH
+                    </div>
+                    
+                    <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                        Квартира с <br>
+                        <span class="text-gradient">готовым интерьером</span><br>
+                        за несколько кликов
+                    </h1>
+                    
+                    <p class="text-xl text-gray-400 max-w-lg">
+                        От планировки до полностью готового пространства. 
+                        AI анализирует, проектирует, комплектует и устанавливает — 
+                        без хаоса ремонта и месяцев ожидания.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button class="px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold transition transform hover:scale-105 flex items-center gap-2">
+                            <i data-lucide="upload" class="w-5 h-5"></i>
+                            Загрузить планировку
+                        </button>
+                        <button class="px-8 py-4 rounded-xl glass hover:bg-white/5 text-white font-semibold transition flex items-center gap-2">
+                            <i data-lucide="play-circle" class="w-5 h-5"></i>
+                            Демо проект
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center gap-4 text-sm text-gray-500">
+                        <span>Поддерживаем:</span>
+                        <span class="px-2 py-1 rounded bg-white/5">PDF</span>
+                        <span class="px-2 py-1 rounded bg-white/5">JPG</span>
+                        <span class="px-2 py-1 rounded bg-white/5">PNG</span>
+                        <span class="px-2 py-1 rounded bg-white/5">DWG</span>
+                    </div>
+                </div>
+                
+                <div class="relative section-fade delay-200">
+                    <!-- 3D Room Visualization -->
+                    <div class="relative w-full aspect-square max-w-lg mx-auto">
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
+                        
+                        <div class="relative z-10 isometric-room w-full h-full">
+                            <div class="absolute inset-0 glass-card rounded-2xl p-8 transform-gpu">
+                                <div class="w-full h-full bg-dark-800 rounded-xl border border-white/10 relative overflow-hidden">
+                                    <!-- Room visualization -->
+                                    <div class="absolute inset-4 bg-dark-700 rounded-lg opacity-50"></div>
+                                    <div class="absolute top-1/4 left-1/4 w-1/2 h-1/2 bg-blue-500/20 rounded-lg border border-blue-500/30"></div>
+                                    <div class="absolute bottom-4 left-4 right-4 h-8 bg-purple-500/20 rounded border border-purple-500/30"></div>
+                                    
+                                    <!-- Floating labels -->
+                                    <div class="absolute top-4 right-4 px-2 py-1 bg-dark-900/90 rounded text-xs border border-white/10">
+                                        Спальня 14.2 м²
+                                    </div>
+                                    <div class="absolute bottom-20 right-4 px-2 py-1 bg-dark-900/90 rounded text-xs border border-white/10">
+                                        Кухня 10.3 м²
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating UI Elements around 3D -->
+                        <div class="absolute -right-4 top-1/4 glass-card p-3 rounded-xl animate-float">
+                            <div class="flex items-center gap-2 text-xs">
+                                <i data-lucide="cpu" class="w-4 h-4 text-blue-400"></i>
+                                <span>AI Анализ</span>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute -left-4 bottom-1/3 glass-card p-3 rounded-xl animate-float" style="animation-delay: 1s;">
+                            <div class="flex items-center gap-2 text-xs">
+                                <i data-lucide="sofa" class="w-4 h-4 text-purple-400"></i>
+                                <span>127 предметов</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Квартира куплена.<br>А <span class="text-red-400">жить</span> где?</h2>
+                <p class="text-xl text-gray-400 max-w-3xl mx-auto">
+                    Сегодня рынок недвижимости обрывается в момент передачи ключей. 
+                    Дальше клиент попадает в персональный ад ремонта.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Chaos Side -->
+                <div class="glass-card rounded-2xl p-8 section-fade border-red-500/20">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center">
+                            <i data-lucide="alert-triangle" class="w-5 h-5 text-red-400"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-red-400">Аналоговый путь</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3 opacity-60">
+                            <span class="text-xs font-mono text-gray-500 mt-1">01</span>
+                            <p class="text-sm">Поиск дизайнера</p>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <i data-lucide="arrow-down" class="w-4 h-4 text-gray-600"></i>
+                        </div>
+                        <div class="flex items-start gap-3 opacity-60">
+                            <span class="text-xs font-mono text-gray-500 mt-1">02</span>
+                            <p class="text-sm">Ручной замер и чертежи</p>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <i data-lucide="arrow-down" class="w-4 h-4 text-gray-600"></i>
+                        </div>
+                        <div class="flex items-start gap-3 opacity-60">
+                            <span class="text-xs font-mono text-gray-500 mt-1">03</span>
+                            <p class="text-sm">Поездки по шоурумам</p>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <i data-lucide="arrow-down" class="w-4 h-4 text-gray-600"></i>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-xs font-mono text-red-500 mt-1">04</span>
+                            <p class="text-sm font-medium text-red-400">10+ поставщиков, 100+ решений, 2-6 месяцев ожидания</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Solution Side -->
+                <div class="glass-card rounded-2xl p-8 section-fade border-blue-500/30 neon-glow">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center">
+                            <i data-lucide="zap" class="w-5 h-5 text-blue-400"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-400">Цифровой путь AI Flat OS</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <span class="text-xs font-mono text-blue-400 mt-1">01</span>
+                            <p class="text-sm font-medium">Загрузка планировки</p>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <i data-lucide="arrow-down" class="w-4 h-4 text-blue-500"></i>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-xs font-mono text-blue-400 mt-1">02</span>
+                            <p class="text-sm font-medium">AI Анализ и дизайн</p>
+                        </div>
+                        <div class="flex items-center justify-center">
+                            <i data-lucide="arrow-down" class="w-4 h-4 text-blue-500"></i>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="text-xs font-mono text-blue-400 mt-1">03</span>
+                            <p class="text-sm font-medium text-gradient">Готовая квартира под ключ</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-white/10">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">Время:</span>
+                                <span class="text-green-400 font-bold">30-40 дней</span>
+                            </div>
+                            <div class="flex justify-between text-sm mt-2">
+                                <span class="text-gray-400">Участники:</span>
+                                <span class="text-green-400 font-bold">1 (AI)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Section -->
+    <section class="py-24 bg-dark-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <h2 class="text-4xl font-bold mb-4">Огромный рынок за порогом</h2>
+                <p class="text-gray-400">На стыке девелопмента, ритейла и технологий</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-8 section-fade hover:border-blue-500/50 transition">
+                    <div class="text-4xl font-bold text-gradient mb-2">107.6</div>
+                    <div class="text-sm text-gray-400 mb-4">млн м² ввод жилья (РФ, 2025)</div>
+                    <div class="flex items-center gap-2 text-xs text-blue-400">
+                        <i data-lucide="trending-up" class="w-4 h-4"></i>
+                        <span>63% в Москве покупается инвесторами</span>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 section-fade delay-100 hover:border-purple-500/50 transition">
+                    <div class="text-4xl font-bold text-gradient mb-2">700</div>
+                    <div class="text-sm text-gray-400 mb-4">млрд ₽ рынок мебели (2024)</div>
+                    <div class="flex items-center gap-2 text-xs text-purple-400">
+                        <i data-lucide="package" class="w-4 h-4"></i>
+                        <span>Только корпусная мебель</span>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-8 section-fade delay-200 hover:border-cyan-500/50 transition">
+                    <div class="text-4xl font-bold text-gradient mb-2">8.1</div>
+                    <div class="text-sm text-gray-400 mb-4">трлн ₽ товары для дома</div>
+                    <div class="flex items-center gap-2 text-xs text-cyan-400">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                        <span>Включая технику и текстиль</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Now Section -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-16 section-fade">Почему именно сейчас?</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="section-fade">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center mb-4">
+                        <i data-lucide="brain" class="w-6 h-6 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Зрелость генеративного AI</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Нейросети научились точно распознавать планировки (Computer Vision) 
+                        и генерировать фотореалистичные интерьеры по точным габаритам за секунды.
+                    </p>
+                </div>
+                
+                <div class="section-fade delay-100">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center mb-4">
+                        <i data-lucide="users" class="w-6 h-6 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Смена паттерна потребления</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Новое поколение не хочет «делать ремонт». Они хотят купить 
+                        готовое решение для жизни в один клик, как подписку на Spotify.
+                    </p>
+                </div>
+                
+                <div class="section-fade delay-200">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center mb-4">
+                        <i data-lucide="building" class="w-6 h-6 text-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Давление на девелоперов</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Продавать бетонные коробки больше не выгодно. Застройщикам нужны 
+                        новые ценностные предложения для удержания маржинальности.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Pipeline -->
+    <section id="solution" class="py-24 bg-dark-800/30 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-600/5 to-purple-600/5"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 section-fade">
+                <h2 class="text-4xl font-bold mb-4">Полный цикл комплектации</h2>
+                <p class="text-gray-400">От плана до готовой квартиры</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4 items-center section-fade">
+                <div class="glass-card px-6 py-4 rounded-xl flex items-center gap-3">
+                    <i data-lucide="file-up" class="w-5 h-5 text-blue-400"></i>
+                    <span class="text-sm font-medium">Планировка</span>
+                </div>
+                
+                <i data-lucide="arrow-right" class="w-5 h-5 text-gray-600 hidden md:block"></i>
+                
+                <div class="glass-card px-6 py-4 rounded-xl flex items-center gap-3 border-blue-500/30">
+                    <i data-lucide="scan" class="w-5 h-5 text-blue-400"></i>
+                    <span class="text-sm font-medium">AI Анализ</span>
+                </div>
+                
+                <i data-lucide="arrow-right" class="w-5 h-5 text-gray-600 hidden md:block"></i>
+                
+                <div class="glass-card px-6 py-4 rounded-xl flex items-center gap-3">
+                    <i data-lucide="palette" class="w-5 h-5 text-purple-400"></i>
+                    <span class="text-sm font-medium">Дизайн</span>
+                </div>
+                
+                <i data-lucide="arrow-right" class="w-5 h-5 text-gray-600 hidden md:block"></i>
+                
+                <div class="glass-card px-6 py-4 rounded-xl flex items-center gap-3">
+                    <i data-lucide="calculator" class="w-5 h-5 text-cyan-400"></i>
+                    <span class="text-sm font-medium">Смета</span>
+                </div>
+                
+                <i data-lucide="arrow-right" class="w-5 h-5 text-gray-600 hidden md:block"></i>
+                
+                <div class="glass-card px-6 py-4 rounded-xl flex items-center gap-3 bg-gradient-to-r from-blue-600/20 to-purple-600/20 border-blue-500/50">
+                    <i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i>
+                    <span class="text-sm font-bold">Готовая квартира</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase -->
+    <section id="product" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="section-fade">
+                    <div class="glass-card rounded-2xl p-6 border border-white/10 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/20 rounded-full blur-3xl"></div>
+                        
+                        <!-- Mock Interface -->
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                </div>
+                                <div class="text-xs text-gray-500">AI Flat OS v1.0</div>
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-dark-800 rounded-lg p-4 border border-white/5">
+                                    <div class="text-xs text-gray-500 mb-1">Общая площадь</div>
+                                    <div class="text-2xl font-bold">58.7 <span class="text-sm text-gray-400">м²</span></div>
+                                </div>
+                                <div class="bg-dark-800 rounded-lg p-4 border border-white/5">
+                                    <div class="text-xs text-gray-500 mb-1">Бюджет</div>
+                                    <div class="text-2xl font-bold text-green-400">395 000 <span class="text-sm">₽</span></div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-dark-800 rounded-lg p-4 border border-white/5">
+                                <div class="text-xs text-gray-500 mb-3">Выберите цель</div>
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between p-3 rounded-lg bg-blue-500/20 border border-blue-500/30">
+                                        <div class="flex items-center gap-3">
+                                            <i data-lucide="rocket" class="w-5 h-5 text-blue-400"></i>
+                                            <div>
+                                                <div class="text-sm font-medium">Старт</div>
+                                                <div class="text-xs text-gray-400">Всё необходимое</div>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-sm font-bold">325 000 ₽</div>
+                                            <div class="text-xs text-green-400">32 дня</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center justify-between p-3 rounded-lg bg-white/5 border border-white/10 opacity-60">
+                                        <div class="flex items-center gap-3">
+                                            <i data-lucide="trending-up" class="w-5 h-5 text-purple-400"></i>
+                                            <div>
+                                                <div class="text-sm font-medium">Инвест</div>
+                                                <div class="text-xs text-gray-400">Для сдачи в аренду</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="w-full py-3 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 text-sm font-semibold">
+                                Получить полный расчет
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6 section-fade">
+                    <h2 class="text-4xl font-bold">Интерфейс, который <br><span class="text-gradient">думает за вас</span></h2>
+                    <p class="text-gray-400 text-lg">
+                        Загрузите планировку в PDF, DWG или даже фотографию. 
+                        ИИ мгновенно распознает габариты, инженерию и особенности пространства.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                <i data-lucide="scan-line" class="w-4 h-4 text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">AI Space Analyzer</h4>
+                                <p class="text-sm text-gray-400">Детекция стен, окон, дверей и инженерных точек с точностью до сантиметра</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                <i data-lucide="wand-2" class="w-4 h-4 text-purple-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Smart Matching</h4>
+                                <p class="text-sm text-gray-400">Алгоритм подбирает мебель не только по стилю, но и по реальным остаткам на складе</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                <i data-lucide="truck" class="w-4 h-4 text-cyan-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Logistic Optimizer</h4>
+                                <p class="text-sm text-gray-400">Один день доставки вместо 15 отдельных. Сборка и клининг включены.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Packages -->
+    <section class="py-24 bg-dark-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <h2 class="text-4xl font-bold mb-4">Продуктовые пакеты</h2>
+                <p class="text-gray-400">Три уровня комплектации под любую задачу</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Start -->
+                <div class="glass-card rounded-2xl p-8 package-card section-fade">
+                    <div class="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center mb-6">
+                        <i data-lucide="rocket" class="w-6 h-6 text-green-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Старт</h3>
+                    <p class="text-gray-400 text-sm mb-6">Всё необходимое для быстрого старта</p>
+                    
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">325 000</span>
+                        <span class="text-gray-400">₽</span>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-8 text-sm text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-green-400"></i>
+                            Базовая мебель (IKEA level)
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-green-400"></i>
+                            Основная техника
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-green-400"></i>
+                            Срок: 32 дня
+                        </li>
+                    </ul>
+                    
+                    <div class="text-xs text-gray-500 pt-4 border-t border-white/10">
+                        Идеально для: первого жилья, студентов
+                    </div>
+                </div>
+                
+                <!-- Invest (Featured) -->
+                <div class="glass-card rounded-2xl p-8 package-card featured section-fade delay-100 relative">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-xs font-bold">
+                        ПОПУЛЯРНЫЙ
+                    </div>
+                    
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center mb-6">
+                        <i data-lucide="trending-up" class="w-6 h-6 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Инвест</h3>
+                    <p class="text-gray-400 text-sm mb-6">Для быстрой сдачи в аренду</p>
+                    
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-gradient">395 000</span>
+                        <span class="text-gray-400">₽</span>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-8 text-sm text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-blue-400"></i>
+                            Износостойкие материалы
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-blue-400"></i>
+                            Нейтральный дизайн
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-blue-400"></i>
+                            Срок: 36 дней
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-blue-400"></i>
+                            Гарантия 2 года
+                        </li>
+                    </ul>
+                    
+                    <div class="text-xs text-gray-500 pt-4 border-t border-white/10">
+                        Идеально для: инвесторов, арендодателей
+                    </div>
+                </div>
+                
+                <!-- Comfort -->
+                <div class="glass-card rounded-2xl p-8 package-card section-fade delay-200">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center mb-6">
+                        <i data-lucide="crown" class="w-6 h-6 text-purple-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Комфорт</h3>
+                    <p class="text-gray-400 text-sm mb-6">Все самое лучшее</p>
+                    
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">620 000</span>
+                        <span class="text-gray-400">₽</span>
+                    </div>
+                    
+                    <ul class="space-y-3 mb-8 text-sm text-gray-300">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-purple-400"></i>
+                            Премиальные материалы
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-purple-400"></i>
+                            Дизайнерский текстиль
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-purple-400"></i>
+                            Срок: 42 дня
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="check" class="w-4 h-4 text-purple-400"></i>
+                            Smart home интеграция
+                        </li>
+                    </ul>
+                    
+                    <div class="text-xs text-gray-500 pt-4 border-t border-white/10">
+                        Идеально для: собственного жилья
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <h2 class="text-4xl font-bold mb-4">Конкурентное преимущество</h2>
+                <p class="text-gray-400">Единственное бесшовное решение на рынке</p>
+            </div>
+            
+            <div class="glass-card rounded-2xl overflow-hidden section-fade">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="border-b border-white/10 bg-white/5">
+                                <th class="text-left p-4 text-sm font-medium text-gray-400">Параметр</th>
+                                <th class="text-center p-4 text-sm font-bold text-blue-400 bg-blue-500/5">AI Flat OS</th>
+                                <th class="text-center p-4 text-sm font-medium text-gray-400">AI-дизайн</th>
+                                <th class="text-center p-4 text-sm font-medium text-gray-400">Мебельный магазин</th>
+                                <th class="text-center p-4 text-sm font-medium text-gray-400">Дизайнер</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm">
+                            <tr class="comparison-row border-b border-white/5">
+                                <td class="p-4 text-gray-300">Скорость проектирования</td>
+                                <td class="p-4 text-center font-semibold text-green-400">&lt; 5 минут</td>
+                                <td class="p-4 text-center text-gray-500">&lt; 15 мин</td>
+                                <td class="p-4 text-center text-gray-500">Нет</td>
+                                <td class="p-4 text-center text-gray-500">2-4 недели</td>
+                            </tr>
+                            <tr class="comparison-row border-b border-white/5">
+                                <td class="p-4 text-gray-300">Связь с реальным складом</td>
+                                <td class="p-4 text-center"><i data-lucide="check-circle" class="w-5 h-5 text-green-400 mx-auto"></i></td>
+                                <td class="p-4 text-center"><i data-lucide="x-circle" class="w-5 h-5 text-red-400/50 mx-auto"></i></td>
+                                <td class="p-4 text-center"><i data-lucide="check-circle" class="w-5 h-5 text-green-400 mx-auto"></i></td>
+                                <td class="p-4 text-center text-gray-500">Частично</td>
+                            </tr>
+                            <tr class="comparison-row border-b border-white/5">
+                                <td class="p-4 text-gray-300">Единая доставка и монтаж</td>
+                                <td class="p-4 text-center"><i data-lucide="check-circle" class="w-5 h-5 text-green-400 mx-auto"></i></td>
+                                <td class="p-4 text-center"><i data-lucide="x-circle" class="w-5 h-5 text-red-400/50 mx-auto"></i></td>
+                                <td class="p-4 text-center"><i data-lucide="x-circle" class="w-5 h-5 text-red-400/50 mx-auto"></i></td>
+                                <td class="p-4 text-center"><i data-lucide="x-circle" class="w-5 h-5 text-red-400/50 mx-auto"></i></td>
+                            </tr>
+                            <tr class="comparison-row border-b border-white/5">
+                                <td class="p-4 text-gray-300">B2B для девелоперов</td>
+                                <td class="p-4 text-center"><i data-lucide="check-circle" class="w-5 h-5 text-green-400 mx-auto"></i></td>
+                                <td class="p-4 text-center"><i data-lucide="x-circle" class="w-5 h-5 text-red-400/50 mx-auto"></i></td>
+                                <td class="p-4 text-center"><i data-lucide="x-circle" class="w-5 h-5 text-red-400/50 mx-auto"></i></td>
+                                <td class="p-4 text-center text-gray-500">Очень редко</td>
+                            </tr>
+                            <tr class="comparison-row">
+                                <td class="p-4 text-gray-300">Экономия бюджета</td>
+                                <td class="p-4 text-center font-bold text-green-400">До 30%</td>
+                                <td class="p-4 text-center text-gray-500">0%</td>
+                                <td class="p-4 text-center text-gray-500">0%</td>
+                                <td class="p-4 text-center text-red-400">Перерасход</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model -->
+    <section id="business" class="py-24 bg-dark-800/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 section-fade">
+                <h2 class="text-4xl font-bold mb-4">Бизнес-модель</h2>
+                <p class="text-gray-400">Четыре диверсифицированных источника дохода</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card rounded-2xl p-6 section-fade">
+                    <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center mb-4">
+                        <i data-lucide="shopping-cart" class="w-5 h-5 text-blue-400"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">Direct-to-Consumer</h3>
+                    <p class="text-sm text-gray-400">Продажа пакетов конечным клиентам с маржой до 35%</p>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6 section-fade delay-100">
+                    <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center mb-4">
+                        <i data-lucide="building-2" class="w-5 h-5 text-purple-400"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">B2B Спец-проекты</h3>
+                    <p class="text-sm text-gray-400">Комплектация пула квартир для застройщиков</p>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6 section-fade delay-200">
+                    <div class="w-10 h-10 rounded-lg bg-cyan-500/20 flex items-center justify-center mb-4">
+                        <i data-lucide="store" class="w-5 h-5 text-cyan-400"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">Marketplace</h3>
+                    <p class="text-sm text-gray-400">Комиссия 10-20% от сторонних брендов техники</p>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6 section-fade delay-300">
+                    <div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center mb-4">
+                        <i data-lucide="code" class="w-5 h-5 text-green-400"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">White Label</h3>
+                    <p class="text-sm text-gray-400">SaaS лицензии для интеграции в ЛК девелоперов</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team & Execution -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="section-fade">
+                    <h2 class="text-4xl font-bold mb-6">Команда и Execution</h2>
+                    <p class="text-gray-400 mb-8">
+                        Мы объединяем отраслевую экспертизу и технологию. 
+                        Готовый производственный партнер — фабрика ТАИК — 
+                        обеспечивает отсутствие типичных для стартапов рисков поставок.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="glass-card rounded-xl p-4 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center">
+                                <i data-lucide="home" class="w-6 h-6 text-blue-400"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Real Estate & Furnishing</div>
+                                <div class="text-sm text-gray-400">Экспертиза комплектации (Domodet)</div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass-card rounded-xl p-4 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center">
+                                <i data-lucide="factory" class="w-6 h-6 text-purple-400"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Manufacturing</div>
+                                <div class="text-sm text-gray-400">Производственные мощности ТАИК</div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass-card rounded-xl p-4 flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center">
+                                <i data-lucide="cpu" class="w-6 h-6 text-cyan-400"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">AI & Product</div>
+                                <div class="text-sm text-gray-400">Разработка цифровой платформы</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-fade delay-200">
+                    <div class="glass-card rounded-2xl p-8 border border-blue-500/20">
+                        <h3 class="text-2xl font-bold mb-6 text-gradient">Готовность к масштабированию</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i data-lucide="check" class="w-4 h-4 text-green-400"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold mb-1">Производственный партнер</div>
+                                    <p class="text-sm text-gray-400">Готовые мощности для серийной комплектации без CAPEX</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i data-lucide="check" class="w-4 h-4 text-green-400"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold mb-1">Готовый UI/UX</div>
+                                    <p class="text-sm text-gray-400">Прототип интерфейса проверен на фокус-группах</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i data-lucide="check" class="w-4 h-4 text-green-400"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold mb-1">Первые LOI</div>
+                                    <p class="text-sm text-gray-400">2-3 застройщика готовы к пилоту после MVP</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 pt-6 border-t border-white/10">
+                            <div class="text-sm text-gray-400 mb-2">AI + Производство + Квартира</div>
+                            <div class="flex items-center gap-2">
+                                <div class="h-2 flex-1 bg-dark-900 rounded-full overflow-hidden">
+                                    <div class="h-full w-3/4 bg-gradient-to-r from-blue-500 to-purple-500"></div>
+                                </div>
+                                <span class="text-sm font-semibold">75%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment -->
+    <section class="py-24 bg-dark-800/30 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-blue-600/5 to-purple-600/5"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="glass-card rounded-3xl p-8 md:p-12 section-fade border border-blue-500/20">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium mb-4">
+                        Pre-seed Round
+                    </div>
+                    <h2 class="text-4xl font-bold mb-4">Инвестиционное предложение</h2>
+                    <p class="text-gray-400">Проверка бизнес-модели и создание MVP</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div class="text-center p-6 rounded-2xl bg-dark-900/50">
+                        <div class="text-5xl font-bold text-gradient mb-2">5</div>
+                        <div class="text-gray-400">млн ₽</div>
+                        <div class="text-sm text-gray-500 mt-1">Требуемые инвестиции</div>
+                    </div>
+                    <div class="text-center p-6 rounded-2xl bg-dark-900/50">
+                        <div class="text-5xl font-bold text-gradient mb-2">6</div>
+                        <div class="text-gray-400">месяцев</div>
+                        <div class="text-sm text-gray-500 mt-1">До первых продаж</div>
+                    </div>
+                </div>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="flex justify-between items-center py-3 border-b border-white/5">
+                        <span class="text-gray-400">MVP разработка</span>
+                        <span class="font-semibold">1.8 млн ₽</span>
+                    </div>
+                    <div class="flex justify-between items-center py-3 border-b border-white/5">
+                        <span class="text-gray-400">Продажи и пилоты</span>
+                        <span class="font-semibold">1.0 млн ₽</span>
+                    </div>
+                    <div class="flex justify-between items-center py-3 border-b border-white/5">
+                        <span class="text-gray-400">Каталог и база</span>
+                        <span class="font-semibold">0.7 млн ₽</span>
+                    </div>
+                    <div class="flex justify-between items-center py-3 border-b border-white/5">
+                        <span class="text-gray-400">AI интеграции</span>
+                        <span class="font-semibold">0.5 млн ₽</span>
+                    </div>
+                    <div class="flex justify-between items-center py-3">
+                        <span class="text-gray-400">Резерв</span>
+                        <span class="font-semibold">1.0 млн ₽</span>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <button class="px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold transition transform hover:scale-105">
+                        Получить презентацию (PDF)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Footer -->
+    <section id="contact" class="py-24">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="section-fade">
+                <h2 class="text-5xl font-bold mb-6">AI Flat OS</h2>
+                <p class="text-xl text-gray-400 mb-8">
+                    The operating system for furnished real estate
+                </p>
+                <p class="text-gray-500 mb-12 max-w-2xl mx-auto">
+                    Мы превращаем пустые квартиры в готовые пространства с помощью AI. 
+                    Присоединяйтесь к созданию нового стандарта PropTech.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                    <a href="mailto:ceo@aiflat.os" class="px-8 py-4 rounded-xl glass hover:bg-white/5 text-white font-semibold transition flex items-center gap-2">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                        ceo@aiflat.os
+                    </a>
+                    <a href="#" class="px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold transition flex items-center gap-2">
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                        Скачать питч (PDF)
+                    </a>
+                </div>
+                
+                <div class="flex justify-center gap-6 text-gray-500">
+                    <a href="#" class="hover:text-blue-400 transition"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
+                    <a href="#" class="hover:text-blue-400 transition"><i data-lucide="twitter" class="w-6 h-6"></i></a>
+                    <a href="#" class="hover:text-blue-400 transition"><i data-lucide="github" class="w-6 h-6"></i></a>
+                    <a href="#" class="hover:text-blue-400 transition"><i data-lucide="send" class="w-6 h-6"></i></a>
+                </div>
+            </div>
+            
+            <div class="mt-16 pt-8 border-t border-white/5 text-sm text-gray-600">
+                © 2025 AI Flat OS. All rights reserved.
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.section-fade').forEach((el) => observer.observe(el));
+        
+        // Smooth scroll function
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Navbar scroll effect
+        let lastScroll = 0;
+        const navbar = document.querySelector('nav');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.add('bg-dark-900/90');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.remove('bg-dark-900/90');
+            }
+            
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
